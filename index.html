@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para Ti 💖</title>
+
+<style>
+  :root{
+    --rosa:#ff2d6f;
+    --rosa2:#ff7aa6;
+    --txt: rgba(0,0,0,0.78);
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    background: url("genshin.jpg") center/cover no-repeat fixed;
+    position:relative;
+    color:#222;
+  }
+
+  /* Fondo cinematográfico romántico (difuminado + rosas) */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background:
+      radial-gradient(circle at 25% 15%, rgba(255,45,111,0.42), transparent 45%),
+      radial-gradient(circle at 80% 25%, rgba(255,180,200,0.28), transparent 55%),
+      radial-gradient(circle at 50% 95%, rgba(0,0,0,0.62), transparent 60%),
+      rgba(0,0,0,0.35);
+    z-index:-2;
+  }
+
+  /* Glow suave para “amor” */
+  .glow{
+    position:fixed; inset:-30%;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,45,111,0.22), transparent 40%),
+      radial-gradient(circle at 80% 28%, rgba(255,180,200,0.18), transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(255,255,255,0.10), transparent 55%);
+    filter: blur(18px);
+    z-index:-1;
+    pointer-events:none;
+    animation: glowMove 10s ease-in-out infinite alternate;
+  }
+  @keyframes glowMove{
+    from{ transform: translateY(-10px) scale(1); }
+    to{ transform: translateY(10px) scale(1.02); }
+  }
+
+  .wrap{
+    width:min(920px, 92vw);
+    margin: 64px auto 90px;
+    padding: 18px;
+  }
+
+  /* Tarjeta glassmorphism */
+  .card{
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 30px;
+    box-shadow: 0 18px 70px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.28);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* Brillo borde */
+  .card::before{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,45,111,0.25), rgba(255,255,255,0.10), rgba(255,122,166,0.22));
+    pointer-events:none;
+    opacity:0.80;
+    mix-blend-mode: overlay;
+  }
+
+  .top{
+    padding: 28px 22px 18px;
+    position:relative;
+  }
+
+  .title{
+    margin:0;
+    font-size: clamp(28px, 4.8vw, 46px);
+    color: var(--rosa);
+    text-shadow: 0 10px 28px rgba(255,45,111,0.28);
+    letter-spacing: 0.2px;
+  }
+
+  .subtitle{
+    margin: 10px 0 0;
+    color: rgba(255,255,255,0.92);
+    font-size: clamp(14px, 2.6vw, 16px);
+    text-shadow: 0 10px 22px rgba(0,0,0,0.35);
+  }
+
+  /* Panel interno suave para legibilidad (pro) */
+  .panel{
+    margin-top: 16px;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 24px;
+    padding: 18px 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  }
+
+  .btnRow{
+    display:flex;
+    gap: 14px;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    position:relative;
+    min-height: 86px;
+  }
+
+  button{
+    border:none;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-size: 17px;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    user-select:none;
+  }
+
+  #si{
+    background: linear-gradient(135deg, var(--rosa), var(--rosa2));
+    color:white;
+    box-shadow: 0 12px 25px rgba(255,45,111,0.30);
+  }
+  #si:hover{ transform: scale(1.06); }
+
+  #no{
+    background: rgba(255,255,255,0.95);
+    color: var(--rosa);
+    border: 1px solid rgba(255,45,111,0.32);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+    position:relative;
+  }
+
+  .hint{
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: rgba(0,0,0,0.55);
+  }
+
+  /* Carta se abre */
+  .letterWrap{
+    padding: 0 22px 26px;
+  }
+
+  .envelope{
+    width:min(720px, 92%);
+    margin: 14px auto 0;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.30);
+    box-shadow: 0 16px 45px rgba(0,0,0,0.25);
+    overflow:hidden;
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity:0;
+    transition: transform .55s cubic-bezier(.2,.9,.2,1), opacity .45s ease;
+  }
+  .envelope.open{
+    transform: scaleY(1);
+    opacity:1;
+  }
+
+  .envelopeHeader{
+    padding: 18px 18px 12px;
+    background: linear-gradient(135deg, rgba(255,45,111,0.22), rgba(255,255,255,0.18));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(255,45,111,0.20);
+    color: var(--rosa);
+    font-weight: 900;
+    letter-spacing: .3px;
+  }
+
+  .letterBody{
+    padding: 18px 18px 18px;
+    background: rgba(255,255,255,0.78);
+    border-top: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .type{
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--txt);
+    margin:0;
+    white-space: pre-wrap;
+  }
+
+  .cursor{
+    display:inline-block;
+    width: 10px;
+    height: 18px;
+    background: rgba(255,45,111,0.65);
+    margin-left: 4px;
+    transform: translateY(2px);
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* Marco restaurante */
+  .restoFrame{
+    margin-top: 16px;
+    border-radius: 18px;
+    overflow:hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  }
+  .restoFrame img{
+    width:100%;
+    display:block;
+    transform: scale(1.01);
+  }
+
+  /* Corazones flotando */
+  .heart{
+    position: fixed;
+    bottom: -20px;
+    pointer-events:none;
+    opacity: 0.92;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 10px 8px rgba(0,0,0,0.20));
+    z-index: 2;
+  }
+  @keyframes floatUp{
+    to{
+      transform: translateY(-120vh) translateX(var(--drift));
+      opacity: 0;
+    }
+  }
+
+  /* Confeti canvas */
+  #confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 999;
+    display:none;
+  }
+
+  /* Toast “te equivocaste” */
+  .toast{
+    position:fixed;
+    left:50%;
+    top:18px;
+    transform: translateX(-50%) translateY(-20px);
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(255,45,111,0.22);
+    color: rgba(0,0,0,0.78);
+    padding: 12px 16px;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    opacity:0;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 1000;
+    font-weight: 700;
+  }
+  .toast.show{
+    opacity:1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 520px){
+    .wrap{ margin-top: 48px; }
+    button{ padding: 14px 22px; }
+    .btnRow{ min-height: 98px; }
+    .subtitle{ line-height: 1.35; }
+  }
+</style>
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+<div class="glow"></div>
+<div class="toast" id="toast">Te equivocaste 😏💖</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <h1 class="title">Genesis 💖 ¿Quieres ser mi San Valentín?</h1>
+      <p class="subtitle">Solo responde con el corazón… (y no intentes lo imposible 😌)</p>
+
+      <div class="panel">
+        <div class="btnRow" id="btnArea">
+          <button id="si">Sí 💕</button>
+          <button id="no">No 😢</button>
+        </div>
+        <p class="hint">Tip: si dices que no… puede que el botón se ponga tímido 🙈</p>
+      </div>
+    </div>
+
+    <div class="letterWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelopeHeader">
+          <div class="badge">🎉 ¡Yay! ¡Aceptaste! 💘</div>
+        </div>
+
+        <div class="letterBody">
+          <p class="type" id="typeTarget"></p><span class="cursor" id="cursor"></span>
+
+          <div class="restoFrame">
+            <img src="restaurante.jpg" alt="Restaurante">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ========= Corazones flotando =========
+  function spawnHeart(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = Math.random() > 0.5 ? "💖" : "💕";
+    const size = 14 + Math.random()*24;
+    h.style.fontSize = size + "px";
+    h.style.left = (Math.random()*100) + "vw";
+    h.style.setProperty("--drift", ((Math.random()*2-1)*70) + "px");
+    const dur = 4.5 + Math.random()*4.5;
+    h.style.animationDuration = dur + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), dur*1000);
+  }
+  setInterval(spawnHeart, 420);
+
+  // ========= Botón NO troll =========
+  const noBtn = document.getElementById("no");
+  const btnArea = document.getElementById("btnArea");
+  const toast = document.getElementById("toast");
+  let escapeLevel = 0;
+  let lastMove = 0;
+
+  function showToast(){
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"), 1000);
+  }
+
+  function moveNoButton(){
+    const area = btnArea.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+    const pad = 8;
+
+    const maxX = area.width - btn.width - pad;
+    const maxY = area.height - btn.height - pad;
+
+    const x = pad + Math.random() * Math.max(10, maxX);
+    const y = pad + Math.random() * Math.max(10, maxY);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
+
+  noBtn.addEventListener("click", ()=>{
+    showToast();
+    escapeLevel++;
+
+    // Cada vez más difícil: más pequeño + más transparente
+    const scale = Math.max(0.55, 1 - escapeLevel*0.12);
+    noBtn.style.transform = `scale(${scale})`;
+
+    const opacity = Math.max(0.45, 1 - escapeLevel*0.12);
+    noBtn.style.opacity = opacity;
+
+    moveNoButton();
+  });
+
+  // En PC, huye si se acercan
+  noBtn.addEventListener("mouseover", ()=>{
+    const now = Date.now();
+    if(now - lastMove < 160) return;
+    lastMove = now;
+    moveNoButton();
+  });
+
+  // ========= Typewriter + Confeti =========
+  const siBtn = document.getElementById("si");
+  const envelope = document.getElementById("envelope");
+  const typeTarget = document.getElementById("typeTarget");
+  const cursor = document.getElementById("cursor");
+
+  // Texto más romántico + invitación al restaurante (sin sonar “ubicación”)
+  const mensaje =
+`Estoy tan feliz de haberte conocido. De verdad, eres una persona demasiado importante para mí.
+
+Este 14 de febrero no quiero compartirlo con nadie más: te elijo a ti.
+Eres lo que quiero, lo que siento… hoy y siempre.
+
+Te amo con toda mi alma, Genesis. 💖
+
+Y como un detalle hecho con todo mi corazón…
+me encantaría que me acompañes este San Valentín a este lugar tan lindo,
+para comer conmigo, reír, y vivir una noche especial juntos ✨
+solo tú y yo… creando un recuerdo que se quede para siempre en nosotros.`;
+
+  function typeWriter(text, speed=18){
+    typeTarget.textContent = "";
+    let i = 0;
+    function step(){
+      typeTarget.textContent += text[i];
+      i++;
+      if(i < text.length){
+        setTimeout(step, speed);
+      }else{
+        cursor.style.display = "none";
+      }
+    }
+    step();
+  }
+
+  // Confeti canvas (real)
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  let pieces = [];
+  let animId = null;
+
+  function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function startConfetti(){
+    canvas.style.display = "block";
+    pieces = [];
+    const count = 190;
+
+    for(let i=0;i<count;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.2,
+        w: 6 + Math.random()*8,
+        h: 4 + Math.random()*6,
+        vx: (Math.random()*2-1)*2.2,
+        vy: 2.6 + Math.random()*4.6,
+        rot: Math.random()*Math.PI,
+        vrot: (Math.random()*2-1)*0.14,
+        color: `hsl(${Math.floor(Math.random()*30)+330}, 90%, 65%)`, // tonos rosados/rojos
+        life: 150 + Math.random()*70
+      });
+    }
+
+    function frame(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      for(const p of pieces){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.vy += 0.02;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+
+      pieces = pieces.filter(p=>p.life>0 && p.y < canvas.height+40);
+      if(pieces.length){
+        animId = requestAnimationFrame(frame);
+      }else{
+        stopConfetti();
+      }
+    }
+    frame();
+  }
+
+  function stopConfetti(){
+    if(animId) cancelAnimationFrame(animId);
+    animId = null;
+    setTimeout(()=>{
+      canvas.style.display = "none";
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }, 350);
+  }
+
+  siBtn.addEventListener("click", ()=>{
+    envelope.classList.add("open");
+    cursor.style.display = "inline-block";
+    typeWriter(mensaje, 18);
+    startConfetti();
+
+    // botones quedan “final”
+    siBtn.style.opacity = "0.18";
+    siBtn.style.pointerEvents = "none";
+    noBtn.style.opacity = "0.18";
+    noBtn.style.pointerEvents = "none";
+  });
+</script>
+
+</body>
+</html>
